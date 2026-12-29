@@ -476,9 +476,176 @@ button:active {
 
 /* RESPONSIVE BUTTONS */
 @media (max-width: 600px) {
-    button {
-        padding: 10px 14px;
+    /* NAVIGATION BAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: #0b1f3a;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* NAVIGATION LINKS */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* NAVIGATION BUTTONS */
+.nav-links a {
+    display: inline-block;
+    text-decoration: none;
+    color: #ffffff;
+    background: #1565c0;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: 2px solid #1565c0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.nav-links a:hover {
+    background: #ffffff;
+    color: #1565c0;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* ACTIVE BUTTON */
+.nav-links a.active {
+    background: #d4a373;
+    color: #ffffff;
+    border-color: #d4a373;
+}
+
+/* NAVBAR RESPONSIVE */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .nav-links a {
+        padding: 8px 14px;
         font-size: 13px;
-        margin: 5px;
     }
 }
+/* FINAL NAVBAR BUTTON FIX */
+
+.navbar .nav-links a {
+    display: inline-block !important;
+    background: #1565c0 !important;
+    color: white !important;
+    text-decoration: none !important;
+    padding: 12px 22px !important;
+    margin: 5px !important;
+    border-radius: 8px !important;
+    border: 2px solid #1565c0 !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    transition: 0.3s ease !important;
+}
+
+.navbar .nav-links a:hover {
+    background: white !important;
+    color: #1565c0 !important;
+    transform: translateY(-3px) !important;
+}
+
+.navbar .nav-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    list-style: none !important;
+}
+}
+/* NAVIGATION BAR BUTTON FIX */
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* NAVIGATION LINKS AS BUTTONS */
+
+header nav a {
+    display: inline-block;
+    text-decoration: none !important;
+    color: white !important;
+    background: #1565c0 !important;
+    padding: 10px 20px !important;
+    margin: 5px !important;
+    border: 2px solid #1565c0 !important;
+    border-radius: 8px !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    transition: all 0.3s ease !important;
+}
+
+/* HOVER EFFECT */
+
+header nav a:hover {
+    background: white !important;
+    color: #1565c0 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    header nav {
+        gap: 5px;
+    }
+
+    header nav a {
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+    }
+}
+/* CANTEEN LOGO */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo-img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 2px solid #d4a373;
+    transition: 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.1);
+}
+
+.brand-text span {
+    color: #d4a373;
+}
+    
+   
