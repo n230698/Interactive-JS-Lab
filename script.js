@@ -1,531 +1,618 @@
 /* RGUKT CAMPUS CANTEEN
-   WT LAB TASK - 03
+   WT LAB TASK - 03 EXTENSION
+   JavaScript Libraries:
+   1. Typed.js
+   2. Particles.js
+   3. Vanilla Tilt.js
 */
 
 // GLOBAL VARIABLES
 const canteenName = "RGUKT Campus Canteen";
 const GST_RATE = 0.05;
+
 let cart = [];
 
 // MODULE 1: VARIABLES AND SCOPE
+
 function exploreScope() {
-    var message = "var: Function Scoped Variable";
-    let foodItem = "Veg Fried Rice";
-    const foodPrice = 80;
+  var legacyMessage = "var: function-scoped declaration";
+  let foodItem = "Veg Fried Rice";
+  const foodPrice = 80;
 
-    function functionScope() {
-        let bill = foodPrice * 2;
-        return "Function Scope Bill: ₹" + bill;
+  const globalScope = canteenName;
+
+  function functionScopeDemo() {
+    let temporaryBill = foodPrice * 2;
+
+    return "Function scope: temporary bill for 2 Fried Rice = ₹" +
+      temporaryBill;
+  }
+
+  if (true) {
+    let blockDiscount = 10;
+    const blockGST = 5;
+
+    console.log("Block scope values:", blockDiscount, blockGST);
+  }
+
+  function lexicalOuter() {
+    let outerCartTotal = 250;
+
+    function lexicalInner() {
+      return outerCartTotal;
     }
 
-    if (true) {
-        let discount = 10;
-        const gst = 5;
-        console.log(discount, gst);
-    }
+    return lexicalInner();
+  }
 
-    function outerFunction() {
-        let total = 250;
+  const output =
+    legacyMessage +
+    "\nlet: " + foodItem +
+    "\nconst price: ₹" + foodPrice +
+    "\nGlobal scope: " + globalScope +
+    "\n" + functionScopeDemo() +
+    "\nLexical scope inner function can access outer value: ₹" +
+    lexicalOuter();
 
-        function innerFunction() {
-            return total;
-        }
+  document.getElementById("scopeOutput").textContent = output;
 
-        return innerFunction();
-    }
-
-    let output =
-        message +
-        "\nlet: " + foodItem +
-        "\nconst Price: ₹" + foodPrice +
-        "\nGlobal Scope: " + canteenName +
-        "\n" + functionScope() +
-        "\nLexical Scope: ₹" + outerFunction();
-
-    document.getElementById("scopeOutput").textContent = output;
-    console.log(output);
+  console.log(output);
 }
 
 // MODULE 2: FUNCTIONS
 
 function calculateTotal(price, quantity) {
-    return price * quantity;
-}
-
-function runFunctionDeclaration() {
-    document.getElementById("functionOutput").textContent =
-        "Total = ₹" + calculateTotal(100, 2);
+  return price * quantity;
 }
 
 const calculateGST = function(amount) {
-    return amount * GST_RATE;
+  return amount * GST_RATE;
 };
-
-function runFunctionExpression() {
-    document.getElementById("functionOutput").textContent =
-        "GST = ₹" + calculateGST(500).toFixed(2);
-}
 
 const calculateDiscount = amount => amount * 0.10;
 
-function runArrowFunction() {
-    document.getElementById("functionOutput").textContent =
-        "Discount = ₹" + calculateDiscount(500).toFixed(2);
+function runFunctionDeclaration() {
+  document.getElementById("functionOutput").textContent =
+    "Function declaration calculateTotal(100, 2) = ₹" +
+    calculateTotal(100, 2);
 }
 
-document.getElementById("anonymousBtn")
-.addEventListener("click", function() {
-    document.getElementById("functionOutput").textContent =
-        "Anonymous Function Executed!";
-});
+function runFunctionExpression() {
+  document.getElementById("functionOutput").textContent =
+    "Function expression calculateGST(500) = ₹" +
+    calculateGST(500).toFixed(2);
+}
+
+function runArrowFunction() {
+  document.getElementById("functionOutput").textContent =
+    "Arrow function calculateDiscount(500) = ₹" +
+    calculateDiscount(500).toFixed(2);
+}
 
 function runIIFE() {
-    (function() {
-        document.getElementById("functionOutput").textContent =
-            "IIFE Executed: Application Initialized!";
-    })();
+  (function() {
+    document.getElementById("functionOutput").textContent =
+      "IIFE executed immediately: Canteen app initialized!";
+
+    console.log("Canteen Application Initialized");
+  })();
 }
+
+function welcome() {
+  return "Welcome to " + canteenName;
+}
+
+function showOrderMessage() {
+  console.log("Order placed successfully");
+}
+
+// Anonymous Function
+
+document.getElementById("anonymousBtn").addEventListener("click", function() {
+  document.getElementById("functionOutput").textContent =
+    "Anonymous function executed using addEventListener!";
+});
 
 // MODULE 3: JAVASCRIPT EVENTS
 
 const mouseTest = document.getElementById("mouseTest");
 
 mouseTest.addEventListener("click", function() {
-    document.getElementById("mouseOutput").textContent =
-        "Click Event Detected!";
+  document.getElementById("mouseOutput").textContent =
+    "click event detected!";
 });
 
 mouseTest.addEventListener("dblclick", function() {
-    document.getElementById("mouseOutput").textContent =
-        "Double Click Event Detected!";
+  document.getElementById("mouseOutput").textContent =
+    "dblclick event detected!";
 });
 
 mouseTest.addEventListener("mouseover", function() {
-    document.getElementById("eventCard").style.background = "#dbeafe";
+  document.getElementById("eventCard").style.background = "#dbeafe";
 });
 
 mouseTest.addEventListener("mouseout", function() {
-    document.getElementById("eventCard").style.background = "#f1f5f9";
+  document.getElementById("eventCard").style.background = "#f8fafc";
 });
 
 document.addEventListener("keydown", function(event) {
-    document.getElementById("keyboardOutput").textContent =
-        "Key Pressed: " + event.key;
+  document.getElementById("keyboardOutput").textContent =
+    "keydown: " + event.key;
 });
 
-document.getElementById("eventSearch")
-.addEventListener("input", function() {
-    document.getElementById("formOutput").textContent =
-        "Input Value: " + this.value;
+document.getElementById("eventSearch").addEventListener("input", function() {
+  document.getElementById("formOutput").textContent =
+    "input event value: " + this.value;
 });
 
-document.getElementById("eventSearch")
-.addEventListener("keyup", function(event) {
-    document.getElementById("keyboardOutput").textContent =
-        "Key Released: " + event.key;
+document.getElementById("eventSearch").addEventListener("keyup", function(event) {
+  document.getElementById("keyboardOutput").textContent =
+    "keyup: " + event.key;
 });
 
 const demoName = document.getElementById("demoName");
 
-demoName.addEventListener("focus", function() {
-    demoName.style.background = "#dbeafe";
+demoName.addEventListener("focus", () => {
+  demoName.style.background = "#dbeafe";
 });
 
-demoName.addEventListener("blur", function() {
-    demoName.style.background = "white";
+demoName.addEventListener("blur", () => {
+  demoName.style.background = "white";
 
-    document.getElementById("formOutput").textContent =
-        "Blur Event: Input Field Lost Focus";
+  document.getElementById("formOutput").textContent =
+    "blur event: name field lost focus";
 });
 
-// MODULE 4: EVENT TRIGGERS
+// MODULE 4: EVENT TRIGGERS AND HANDLING
 
 function inlineTrigger() {
-    document.getElementById("triggerOutput").textContent =
-        "Inline Event Executed!";
+  document.getElementById("triggerOutput").textContent =
+    "Inline onclick handler executed.";
 }
 
 document.getElementById("domPropertyBtn").onclick = function() {
-    document.getElementById("triggerOutput").textContent =
-        "DOM Event Property Executed!";
+  document.getElementById("triggerOutput").textContent =
+    "DOM event property onclick executed.";
 };
 
 const listenerFunction = function() {
-    document.getElementById("triggerOutput").textContent =
-        "Event Listener Executed!";
+  document.getElementById("triggerOutput").textContent =
+    "addEventListener handler executed.";
 };
 
-document.getElementById("listenerBtn")
-.addEventListener("click", listenerFunction);
+document.getElementById("listenerBtn").addEventListener(
+  "click",
+  listenerFunction
+);
 
-document.getElementById("removeListenerBtn")
-.addEventListener("click", function() {
-    document.getElementById("listenerBtn")
-    .removeEventListener("click", listenerFunction);
+document.getElementById("removeListenerBtn").addEventListener("click", function() {
+  document.getElementById("listenerBtn").removeEventListener(
+    "click",
+    listenerFunction
+  );
 
-    document.getElementById("triggerOutput").textContent =
-        "Event Listener Removed!";
+  document.getElementById("triggerOutput").textContent =
+    "Listener removed. The addEventListener button will no longer respond.";
 });
 
-document.getElementById("autoAddBtn")
-.addEventListener("click", function() {
-    const firstButton = document.querySelector(".food-card button");
+document.getElementById("autoAddBtn").addEventListener("click", function() {
+  document.querySelector(".food-card button")?.click();
 
-    if (firstButton) {
-        firstButton.click();
-    }
-
-    document.getElementById("triggerOutput").textContent =
-        "Auto Add to Cart Triggered!";
+  document.getElementById("triggerOutput").textContent =
+    "click() triggered the first menu Add to Cart button.";
 });
 
 const cartElement = document.getElementById("cartItems");
 
 cartElement.addEventListener("cartUpdated", function() {
-    document.getElementById("triggerOutput").textContent =
-        "Cart Updated Event Received!";
+  document.getElementById("triggerOutput").textContent =
+    "dispatchEvent(): Cart updated event received.";
 });
 
-document.getElementById("dispatchBtn")
-.addEventListener("click", function() {
-    cartElement.dispatchEvent(new Event("cartUpdated"));
+document.getElementById("dispatchBtn").addEventListener("click", function() {
+  cartElement.dispatchEvent(new Event("cartUpdated"));
 });
 
 document.addEventListener("orderPlaced", function(event) {
-    document.getElementById("triggerOutput").textContent =
-        "Order ID: " + event.detail.orderId +
-        " Status: " + event.detail.status;
+  document.getElementById("triggerOutput").textContent =
+    "CustomEvent received: Order #" +
+    event.detail.orderId +
+    " status: " +
+    event.detail.status;
 });
 
-document.getElementById("customEventBtn")
-.addEventListener("click", function() {
-    const orderEvent = new CustomEvent("orderPlaced", {
-        detail: {
-            orderId: 101,
-            status: "Success"
-        }
-    });
-
-    document.dispatchEvent(orderEvent);
+document.getElementById("customEventBtn").addEventListener("click", function() {
+  document.dispatchEvent(new CustomEvent("orderPlaced", {
+    detail: {
+      orderId: 101,
+      status: "Success"
+    }
+  }));
 });
 
 // MODULE 5: POPUP BOXES
 
 function showAlert() {
-    alert("Welcome to RGUKT Campus Canteen!");
+  alert("Welcome! Alert popup demonstration.");
 }
 
 function confirmDemo() {
-    let result = confirm("Do you want to confirm the order?");
+  const result = confirm("Do you want to confirm this demo order?");
 
-    if (result) {
-        document.getElementById("popupOutput").textContent =
-            "Order Confirmed!";
-    } else {
-        document.getElementById("popupOutput").textContent =
-            "Order Cancelled!";
-    }
+  document.getElementById("popupOutput").textContent =
+    result ? "Order Confirmed" : "Order Cancelled";
 }
 
 function askCustomerName() {
-    let customerName = prompt("Enter your name:");
+  const customerName = prompt("Please enter your name:");
 
-    if (customerName) {
-        document.getElementById("popupOutput").textContent =
-            "Welcome, " + customerName + "!";
-    }
+  document.getElementById("popupOutput").textContent =
+    customerName
+      ? "Welcome, " + customerName + "!"
+      : "Name entry cancelled.";
 }
 
-// FOOD MENU AND SHOPPING CART
+// MINI APPLICATION: FOOD MENU AND CART
 
 const foods = [
-    {
-        id: 1,
-        name: "Veg Fried Rice",
-        price: 80,
-        image: "assets/friderice.jpeg"
-    },
-    {
-        id: 2,
-        name: "Chicken Biryani",
-        price: 150,
-        image: "assets/biryani.jpeg"
-    },
-    {
-        id: 3,
-        name: "Masala Dosa",
-        price: 60,
-        image: "assets/dosa.jpeg"
-    },
-    {
-        id: 4,
-        name: "Sandwich",
-        price: 50,
-        image: "assets/sandwich.jpeg"
-    },
-    {
-        id: 5,
-        name: "Fresh Juice",
-        price: 50,
-        image: "assets/juice.jpeg"
-    },
-    {
-        id: 6,
-        name: "chicken Noodles",
-        price: 90,
-        image: "assets/chicken noodle.jpeg"
-    },
-    {
-        id: 7,
-        name: "poori",
-        price: 50,
-        image: "assets/poori.jpeg"
-    },
-    {
-        id: 8,
-        name: "samosa",
-        price: 20,
-        image: "assets/samosa.jpeg"
-    },
-    
+  { id: 1, name: "Fried Rice", price: 80, image:"assets/friderice.jpeg"},
+  { id: 2, name: "Chicken Biryani", price: 150,image:"assets/biryani.jpeg" },
+  { id: 3, name: "Masala Dosa", price: 60, image:"assets/dosa.jpeg" },
+  { id: 4, name: "Sandwich", price: 50,image:"assets/sandwich.jpeg"},
+  { id: 5, name: "Fresh Juice", price: 40,image:"assets/juice.jpeg" }
 ];
 
-// DISPLAY FOOD MENU
+// RENDER FOOD MENU
 
 function renderMenu(list = foods) {
-    const menu = document.getElementById("foodMenu");
-    menu.innerHTML = "";
+  const menu = document.getElementById("foodMenu");
 
-    list.forEach(function(food) {
-        const card = document.createElement("div");
-        card.className = "food-card";
+  menu.innerHTML = "";
 
-        card.innerHTML = `
-            <img src="${food.image}" alt="${food.name}" class="food-img">
-            <h3>${food.name}</h3>
-            <p class="price">₹${food.price}</p>
-            <button>Add to Cart</button>
-        `;
+  list.forEach(food => {
+    const card = document.createElement("article");
 
-        const foodImage = card.querySelector(".food-img");
+    card.className = "food-card";
 
-        foodImage.addEventListener("error", function() {
-            foodImage.style.display = "none";
+    card.innerHTML = `
+     <img
+        src="${food.image}"
+        alt="${food.name}"
+        class="food-image"
+    onerror="this.style.display='none'">
+    <h3>${food.name}</h3>
+    <p class="price">${food.price}</p>
+    <button data-food-id="${food.id}">Add to Cart</button>
+    `;
 
-            const fallback = document.createElement("div");
-            fallback.className = "emoji";
-            fallback.textContent = "";
-
-            foodImage.insertAdjacentElement("afterend", fallback);
-        });
-
-        card.querySelector("button")
-        .addEventListener("click", function() {
-            addToCart(food.id, 1);
-        });
-
-        card.addEventListener("dblclick", function() {
-            document.getElementById("cartNotice").textContent =
-                food.name + " Price: ₹" + food.price;
-        });
-
-        menu.appendChild(card);
+    card.querySelector("button").addEventListener("click", function() {
+      addToCart(food.id, 1);
     });
+
+    card.addEventListener("dblclick", function() {
+      document.getElementById("cartNotice").textContent =
+        food.name + " costs ₹" + food.price + ".";
+    });
+
+    // LIBRARY 3: VANILLA TILT.JS
+    // Apply 3D tilting effect to food cards
+
+    if (window.VanillaTilt) {
+      VanillaTilt.init(card, {
+        max: 12,
+        speed: 400,
+        glare: true,
+        "max-glare": 0.3
+      });
+    }
+
+    menu.appendChild(card);
+  });
 }
 
-// ADD TO CART
+// ADD FOOD TO CART
 
 function addToCart(foodId, quantity) {
-    const food = foods.find(function(item) {
-        return item.id === foodId;
+  const food = foods.find(item => item.id === foodId);
+
+  const existing = cart.find(item => item.id === foodId);
+
+  if (existing) {
+    existing.quantity += quantity;
+  } else {
+    cart.push({
+      ...food,
+      quantity: quantity
     });
+  }
 
-    if (!food) return;
+  renderCart();
 
-    const existing = cart.find(function(item) {
-        return item.id === foodId;
-    });
+  document.getElementById("cartNotice").textContent =
+    food.name + " added to cart.";
 
-    if (existing) {
-        existing.quantity += quantity;
-    } else {
-        cart.push({
-            ...food,
-            quantity: quantity
-        });
-    }
-
-    renderCart();
-
-    document.getElementById("cartNotice").textContent =
-        food.name + " Added to Cart!";
-
-    cartElement.dispatchEvent(new Event("cartUpdated"));
+  cartElement.dispatchEvent(new Event("cartUpdated"));
 }
 
-// INCREASE AND DECREASE QUANTITY
+// CHANGE QUANTITY
 
 function changeQuantity(foodId, change) {
-    const item = cart.find(function(food) {
-        return food.id === foodId;
-    });
+  const item = cart.find(food => food.id === foodId);
 
-    if (!item) return;
+  if (!item) return;
 
-    item.quantity += change;
+  item.quantity += change;
 
-    if (item.quantity <= 0) {
-        cart = cart.filter(function(food) {
-            return food.id !== foodId;
-        });
-    }
+  if (item.quantity <= 0) {
+    cart = cart.filter(food => food.id !== foodId);
+  }
 
-    renderCart();
+  renderCart();
 }
 
 // REMOVE ITEM
 
 function removeItem(foodId) {
-    cart = cart.filter(function(food) {
-        return food.id !== foodId;
-    });
+  cart = cart.filter(food => food.id !== foodId);
 
-    renderCart();
+  renderCart();
+
+  document.getElementById("cartNotice").textContent =
+    "Item removed from cart.";
 }
 
-// DISPLAY CART AND CALCULATE BILL
+// RENDER CART AND CALCULATE BILL
 
 function renderCart() {
-    const container = document.getElementById("cartItems");
-    container.innerHTML = "";
+  const container = document.getElementById("cartItems");
 
-    if (cart.length === 0) {
-        container.innerHTML = "<p>Your cart is empty.</p>";
-    }
+  container.innerHTML = "";
 
-    cart.forEach(function(item) {
-        const row = document.createElement("div");
-        row.className = "cart-row";
+  if (cart.length === 0) {
+    container.innerHTML = "<p>Your cart is empty.</p>";
+  }
 
-        row.innerHTML = `
-            <div>
-                <b>${item.name}</b><br>
-                ₹${item.price} × ${item.quantity}
-                = ₹${item.price * item.quantity}
-            </div>
+  cart.forEach(item => {
+    const row = document.createElement("div");
 
-            <div class="qty-controls">
-                <button>−</button>
-                <b>${item.quantity}</b>
-                <button>+</button>
-                <button class="remove">Remove</button>
-            </div>
-        `;
+    row.className = "cart-row";
 
-        const buttons = row.querySelectorAll("button");
+    row.innerHTML = `
+      <div>
+        <b>${item.name}</b><br>
+        ₹${item.price} × ${item.quantity}
+        = ₹${item.price * item.quantity}
+      </div>
 
-        buttons[0].addEventListener("click", function() {
-            changeQuantity(item.id, -1);
-        });
+      <div class="qty-controls">
+        <button aria-label="Decrease quantity">−</button>
+        <b>${item.quantity}</b>
+        <button aria-label="Increase quantity">+</button>
+        <button class="remove">Remove</button>
+      </div>
+    `;
 
-        buttons[1].addEventListener("click", function() {
-            changeQuantity(item.id, 1);
-        });
+    const buttons = row.querySelectorAll("button");
 
-        buttons[2].addEventListener("click", function() {
-            removeItem(item.id);
-        });
-
-        container.appendChild(row);
+    buttons[0].addEventListener("click", () => {
+      changeQuantity(item.id, -1);
     });
 
-    const subtotal = cart.reduce(function(sum, item) {
-        return sum + item.price * item.quantity;
-    }, 0);
+    buttons[1].addEventListener("click", () => {
+      changeQuantity(item.id, 1);
+    });
 
-    const discount = calculateDiscount(subtotal);
-    const taxableAmount = subtotal - discount;
-    const gst = calculateGST(taxableAmount);
-    const grandTotal = taxableAmount + gst;
+    buttons[2].addEventListener("click", () => {
+      removeItem(item.id);
+    });
 
-    document.getElementById("subtotal").textContent =
-        "₹" + subtotal.toFixed(2);
+    container.appendChild(row);
+  });
 
-    document.getElementById("discount").textContent =
-        "₹" + discount.toFixed(2);
+  // BILL CALCULATION
 
-    document.getElementById("gst").textContent =
-        "₹" + gst.toFixed(2);
+  const subtotal = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
 
-    document.getElementById("grandTotal").textContent =
-        "₹" + grandTotal.toFixed(2);
+  const discount = calculateDiscount(subtotal);
+
+  const taxableAmount = subtotal - discount;
+
+  const gst = calculateGST(taxableAmount);
+
+  const grandTotal = taxableAmount + gst;
+
+  document.getElementById("subtotal").textContent =
+    "₹" + subtotal.toFixed(2);
+
+  document.getElementById("discount").textContent =
+    "₹" + discount.toFixed(2);
+
+  document.getElementById("gst").textContent =
+    "₹" + gst.toFixed(2);
+
+  document.getElementById("grandTotal").textContent =
+    "₹" + grandTotal.toFixed(2);
 }
 
-// SEARCH FOOD ITEMS
+// FOOD SEARCH
 
-document.getElementById("foodSearch")
-.addEventListener("input", function() {
-    const searchText = this.value.toLowerCase();
+document.getElementById("foodSearch").addEventListener("input", function() {
+  const searchText = this.value.toLowerCase();
 
-    const filteredFoods = foods.filter(function(food) {
-        return food.name.toLowerCase().includes(searchText);
-    });
+  const filteredFoods = foods.filter(food =>
+    food.name.toLowerCase().includes(searchText)
+  );
 
-    renderMenu(filteredFoods);
+  renderMenu(filteredFoods);
 });
 
 // PLACE ORDER
 
-document.getElementById("placeOrderBtn")
-.addEventListener("click", function() {
-    if (cart.length === 0) {
-        alert("Your Cart is Empty!");
-        return;
+document.getElementById("placeOrderBtn").addEventListener("click", function() {
+  if (cart.length === 0) {
+    alert("Your cart is empty. Please add food items first.");
+    return;
+  }
+
+  const confirmation = confirm(
+    "Do you want to place your canteen order?"
+  );
+
+  if (!confirmation) return;
+
+  const customerName = prompt("Enter your name:");
+
+  if (!customerName || !customerName.trim()) {
+    alert("Order cancelled. Customer name is required.");
+    return;
+  }
+
+  const orderId = Math.floor(1000 + Math.random() * 9000);
+
+  alert(
+    "Order placed successfully! Thank you, " +
+    customerName +
+    "."
+  );
+
+  document.getElementById("cartNotice").textContent =
+    "Success! Order #" +
+    orderId +
+    " placed by " +
+    customerName +
+    ".";
+
+  document.dispatchEvent(new CustomEvent("orderPlaced", {
+    detail: {
+      orderId: orderId,
+      status: "Success"
     }
+  }));
 
-    const confirmation = confirm("Do you want to place the order?");
+  cart = [];
 
-    if (!confirmation) return;
+  renderCart();
 
-    const customerName = prompt("Enter your name:");
-
-    if (!customerName || !customerName.trim()) {
-        alert("Customer Name is Required!");
-        return;
-    }
-
-    const orderId = Math.floor(1000 + Math.random() * 9000);
-
-    alert(
-        "Order Placed Successfully! Thank you, " +
-        customerName + "."
-    );
-
-    document.getElementById("cartNotice").textContent =
-        "Order #" + orderId +
-        " placed successfully by " + customerName;
-
-    document.dispatchEvent(
-        new CustomEvent("orderPlaced", {
-            detail: {
-                orderId: orderId,
-                status: "Success"
-            }
-        })
-    );
-
-    cart = [];
-    renderCart();
+  showOrderMessage();
 });
 
-// IIFE - APPLICATION INITIALIZATION
+// LIBRARY 1: TYPED.JS
+// LIBRARY 2: PARTICLES.JS
+// INITIALIZE APPLICATION
 
 (function initializeCanteen() {
-    document.getElementById("greeting").textContent =
-        "Welcome to " + canteenName;
 
-    renderMenu();
-    renderCart();
+  document.getElementById("greeting").textContent = welcome();
 
-    console.log("Canteen Application Initialized");
+  renderMenu();
+
+  renderCart();
+
+  // Typed.js animated welcome messages
+
+  if (window.Typed) {
+    new Typed("#typedText", {
+      strings: [
+        "Welcome to RGUKT Canteen!",
+        "Order Your Favourite Food!",
+        "Fresh Food, Happy Campus!"
+      ],
+
+      typeSpeed: 50,
+      backSpeed: 30,
+      backDelay: 1500,
+      loop: true
+    });
+  }
+
+  // Particles.js animated background
+
+  if (window.particlesJS) {
+    particlesJS("particles-js", {
+
+      particles: {
+        number: {
+          value: 50,
+          density: {
+            enable: true,
+            value_area: 800
+          }
+        },
+
+        color: {
+          value: "#fbbf24"
+        },
+
+        shape: {
+          type: "circle"
+        },
+
+        opacity: {
+          value: 0.5
+        },
+
+        size: {
+          value: 3,
+          random: true
+        },
+
+        line_linked: {
+          enable: true,
+          distance: 150,
+          color: "#ffffff",
+          opacity: 0.3,
+          width: 1
+        },
+
+        move: {
+          enable: true,
+          speed: 2,
+          direction: "none",
+          random: false,
+          straight: false,
+          out_mode: "out"
+        }
+      },
+
+      interactivity: {
+        detect_on: "canvas",
+
+        events: {
+          onhover: {
+            enable: true,
+            mode: "grab"
+          },
+
+          onclick: {
+            enable: true,
+            mode: "push"
+          },
+
+          resize: true
+        },
+
+        modes: {
+          grab: {
+            distance: 140,
+            line_linked: {
+              opacity: 0.5
+            }
+          },
+
+          push: {
+            particles_nb: 4
+          }
+        }
+      },
+
+      retina_detect: true
+
+    });
+  }
+
+  console.log("RGUKT Canteen Application Initialized");
+
 })();
