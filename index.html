@@ -1,197 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RGUKT Campus Canteen</title>
+  <link rel="stylesheet" href="style.css">
 
-    <title>RGUKT Campus Canteen</title>
+  <!-- Library 1: Typed.js -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <!-- Library 2: Particles.js -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+  <!-- Library 3: Vanilla Tilt.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+  <script src="script.js" defer></script>
 </head>
 <body>
 
 <header>
-    <h1>🍽️ RGUKT CANTEEN</h1>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#variables">Variables</a>
-        <a href="#functions">Functions</a>
-        <a href="#events">Events</a>
-        <a href="#triggers">Event Triggers</a>
-        <a href="#popups">Popup Boxes</a>
-        <a href="#menu">Food Menu</a>
-    </nav>
+  <div class="brand">🍽️ RGUKT <span>CANTEEN</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#variables">Variables & Scope</a>
+    <a href="#functions">Functions</a>
+    <a href="#events">Events</a>
+    <a href="#triggers">Event Triggers</a>
+    <a href="#popups">Popup Boxes</a>
+    <a href="#menu">Food Menu & Cart</a>
+  </nav>
 </header>
 
-<!-- HOME SECTION -->
 <section id="home" class="hero">
-    <h2>Welcome to Campus Canteen</h2>
-    <h3>Fresh Food. Happy Students.</h3>
+  <div id="particles-js"></div>
 
-    <p>Learn JavaScript with an Interactive Canteen Application.</p>
-
-    <a href="#menu" class="btn">Explore Menu</a>
-
-    <p id="greeting"></p>
+  <div class="hero-content">
+    <p class="eyebrow">WELCOME TO OUR CAMPUS</p>
+    <h1>Fresh Food. Happy Students.</h1>
+    <p id="typedText"></p>
+    <a class="primary link-button" href="#menu">Explore Menu</a>
+    <p id="greeting" class="greeting"></p>
+  </div>
 </section>
 
 <main>
 
-<!-- MODULE 1: VARIABLES AND SCOPE -->
-<section id="variables" class="section">
-    <h2>Module 1: JavaScript Variables & Scope</h2>
-
-    <p>Demonstration of var, let, const and different types of scope.</p>
-
-    <button onclick="exploreScope()">Explore Variable Scope</button>
-
-    <pre id="scopeOutput"></pre>
+<section id="variables" class="panel">
+  <h2>Module 1 · JavaScript Variables & Scope</h2>
+  <p>Demonstrates var, let, const, global, function, block and lexical scope.</p>
+  <button onclick="exploreScope()">Explore Variable Scope</button>
+  <pre id="scopeOutput" class="output">Click the button to see the result.</pre>
 </section>
 
-<!-- MODULE 2: FUNCTIONS -->
-<section id="functions" class="section">
-    <h2>Module 2: JavaScript Functions</h2>
+<section id="functions" class="panel">
+  <h2>Module 2 · JavaScript Functions</h2>
+  <p>Function declaration, expression, arrow function, anonymous callback and IIFE.</p>
 
-    <button onclick="runFunctionDeclaration()">
-        Function Declaration
-    </button>
+  <div class="button-row">
+    <button onclick="runFunctionDeclaration()">Function Declaration</button>
+    <button onclick="runFunctionExpression()">Function Expression</button>
+    <button onclick="runArrowFunction()">Arrow Function</button>
+    <button id="anonymousBtn">Anonymous Function</button>
+    <button onclick="runIIFE()">Run IIFE</button>
+  </div>
 
-    <button onclick="runFunctionExpression()">
-        Function Expression
-    </button>
-
-    <button onclick="runArrowFunction()">
-        Arrow Function
-    </button>
-
-    <button id="anonymousBtn">
-        Anonymous Function
-    </button>
-
-    <button onclick="runIIFE()">
-        Execute IIFE
-    </button>
-
-    <pre id="functionOutput"></pre>
+  <pre id="functionOutput" class="output">Click a button to execute a function.</pre>
 </section>
 
-<!-- MODULE 3: EVENTS -->
-<section id="events" class="section">
-    <h2>Module 3: JavaScript Events</h2>
+<section id="events" class="panel">
+  <h2>Module 3 · JavaScript Events</h2>
+  <p>Try click, double-click, mouseover, keydown, input, focus and blur events.</p>
 
-    <div id="eventCard">
-        <h3>Veg Fried Rice</h3>
+  <div class="event-demo" id="eventCard">
+    <h3 id="eventFood">Veg Fried Rice</h3>
 
-        <button id="mouseTest">Test Mouse Events</button>
+    <button id="mouseTest">Test Mouse Events (hover/click)</button>
+    <p id="mouseOutput">Mouse event output appears here.</p>
 
-        <p id="mouseOutput"></p>
-    </div>
+    <label for="eventSearch">Type to test input / keyup:</label>
+    <input id="eventSearch" type="text" placeholder="Search food name">
 
-    <label>Search Food:</label>
-    <input type="text" id="eventSearch"
-           placeholder="Enter food name">
+    <p id="keyboardOutput">Press a key to see keydown.</p>
 
-    <p id="keyboardOutput"></p>
+    <label for="demoName">Focus and leave this field:</label>
+    <input id="demoName" type="text" placeholder="Your name">
 
-    <label>Enter Name:</label>
-    <input type="text" id="demoName"
-           placeholder="Enter your name">
-
-    <p id="formOutput"></p>
+    <p id="formOutput">Form event output appears here.</p>
+  </div>
 </section>
 
-<!-- MODULE 4: EVENT TRIGGERS -->
-<section id="triggers" class="section">
-    <h2>Module 4: Event Triggers & Handling</h2>
+<section id="triggers" class="panel">
+  <h2>Module 4 · Event Triggers & Handling</h2>
+  <p>Examples of inline handler, DOM event property, add/removeEventListener, click(), dispatchEvent() and CustomEvent.</p>
 
+  <div class="button-row">
     <button onclick="inlineTrigger()">Inline Event</button>
+    <button id="domPropertyBtn">DOM Event Property</button>
+    <button id="listenerBtn">addEventListener</button>
+    <button id="removeListenerBtn">Remove Event Listener</button>
+    <button id="autoAddBtn">Auto Add to Cart (click())</button>
+    <button id="dispatchBtn">Trigger Cart Event</button>
+    <button id="customEventBtn">Generate Custom Event</button>
+  </div>
 
-    <button id="domPropertyBtn">
-        DOM Event Property
-    </button>
-
-    <button id="listenerBtn">
-        Add Event Listener
-    </button>
-
-    <button id="removeListenerBtn">
-        Remove Event Listener
-    </button>
-
-    <button id="autoAddBtn">
-        Auto Add to Cart
-    </button>
-
-    <button id="dispatchBtn">
-        Trigger Cart Event
-    </button>
-
-    <button id="customEventBtn">
-        Generate Custom Event
-    </button>
-
-    <p id="triggerOutput"></p>
+  <p id="triggerOutput" class="output">Trigger output appears here.</p>
 </section>
 
-<!-- MODULE 5: POPUP BOXES -->
-<section id="popups" class="section">
-    <h2>Module 5: JavaScript Popup Boxes</h2>
+<section id="popups" class="panel">
+  <h2>Module 5 · JavaScript Popup Boxes</h2>
+  <p>Alert, confirm and prompt browser popup examples.</p>
 
+  <div class="button-row">
     <button onclick="showAlert()">Alert Box</button>
-
     <button onclick="confirmDemo()">Confirm Order</button>
+    <button onclick="askCustomerName()">Enter Customer Name</button>
+  </div>
 
-    <button onclick="askCustomerName()">
-        Enter Customer Name
-    </button>
-
-    <p id="popupOutput"></p>
+  <p id="popupOutput" class="output">Popup result appears here.</p>
 </section>
 
-<!-- FOOD MENU -->
-<section id="menu" class="section">
-    <h2>Food Menu & Shopping Cart</h2>
+<section id="menu" class="panel">
+  <h2>Food Menu & Shopping Cart</h2>
+  <p>Choose items, adjust quantities and calculate your final bill.</p>
 
-    <input type="search" id="foodSearch"
-           placeholder="Search food items">
+  <input id="foodSearch" type="search" placeholder="Search menu items..." aria-label="Search menu items">
 
-    <div id="foodMenu" class="food-grid"></div>
+  <div id="foodMenu" class="food-grid"></div>
 
-    <h2>🛒 Shopping Cart</h2>
+  <h3 class="cart-title">🛒 Your Cart</h3>
 
-    <div id="cartItems">
-        Your cart is empty.
-    </div>
+  <div id="cartItems" class="cart-list">
+    <p>Your cart is empty.</p>
+  </div>
 
-    <div class="bill">
-        <p>Subtotal: <span id="subtotal">₹0</span></p>
+  <div class="bill">
+    <p>Subtotal: <span id="subtotal">₹0.00</span></p>
+    <p>Discount (10%): <span id="discount">₹0.00</span></p>
+    <p>GST (5%): <span id="gst">₹0.00</span></p>
+    <h3>Final Bill: <span id="grandTotal">₹0.00</span></h3>
+    <button id="placeOrderBtn" class="primary">Place Order</button>
+  </div>
 
-        <p>Discount (10%):
-            <span id="discount">₹0</span>
-        </p>
-
-        <p>GST (5%):
-            <span id="gst">₹0</span>
-        </p>
-
-        <h3>Final Bill:
-            <span id="grandTotal">₹0</span>
-        </h3>
-
-        <button id="placeOrderBtn">
-            Place Order
-        </button>
-    </div>
-
-    <p id="cartNotice"></p>
+  <p id="cartNotice" class="output">Cart notifications appear here.</p>
 </section>
 
 </main>
 
 <footer>
-    <p>WT LAB TASK – 03 | RGUKT Campus Canteen</p>
+  WT LAB TASK – 03 · Interactive JavaScript Web Page Extension
 </footer>
 
 </body>
